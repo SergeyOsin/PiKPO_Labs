@@ -9,6 +9,15 @@ Content-Type: application/json
 }
 ###
 
+# Получить несколько продуктов одним пакетным запросом
+POST {{FoodGraphQL_HostAddress}}/graphql
+Content-Type: application/json
+
+{
+  "query": "query { foodProductsByIds(ids: [\"REPLACE_WITH_ID_1\", \"REPLACE_WITH_ID_2\"]) { id name nutrition { calories protein carbs fats } dietary { isVegan isVegetarian } } }"
+}
+###
+
 # Получить продукт по ID
 POST {{FoodGraphQL_HostAddress}}/graphql
 Content-Type: application/json

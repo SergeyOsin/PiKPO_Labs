@@ -49,7 +49,5 @@ public class SecurityDemo
         Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
 
     public static string GetPassword() =>
-        Environment.GetEnvironmentVariable(PasswordEnvironmentVariable)
-        ?? throw new InvalidOperationException(
-            $"Environment variable '{PasswordEnvironmentVariable}' is not configured.");
+        Environment.GetEnvironmentVariable(PasswordEnvironmentVariable);
 }

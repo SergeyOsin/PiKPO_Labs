@@ -36,4 +36,11 @@ public sealed class FoodProductQuery
         string id,
         CancellationToken cancellationToken = default) =>
         dataLoader.LoadAsync(id, cancellationToken);
+
+    public async Task<List<FoodProduct?>> GetFoodProductsByIdsAsync(
+        [Service] FoodProductDataLoader dataLoader,
+        IReadOnlyList<string> ids,
+        CancellationToken cancellationToken = default) =>
+        (await Task.WhenAll(ids.Select(id => dataLoader.LoadAsync(id, cancellationToken))))
+        .ToList();
 }
