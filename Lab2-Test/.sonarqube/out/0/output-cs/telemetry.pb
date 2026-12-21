@@ -1,0 +1,1 @@
+RRE/Users/sergeyosin/PiKPO_Labs/Lab2-Test/TestProject/TestProject.csprojòCSharp12

@@ -1,0 +1,15 @@
+apiVersion: 1
+
+providers:
+  - name: FoodGraphQL
+    orgId: 1
+    folder: FoodGraphQL
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards
+  - name: ApiPerformance
+    orgId: 1
+    folder: API Performance
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards/api-performance-comparison.json

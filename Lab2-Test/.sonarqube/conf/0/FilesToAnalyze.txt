@@ -1,0 +1,2 @@
+﻿/Users/sergeyosin/PiKPO_Labs/Lab2-Test/TestProject/Program.cs
+/Users/sergeyosin/PiKPO_Labs/Lab2-Test/TestProject/SecurityDemo.cs

@@ -1,0 +1,27 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: lab3
+
+resources:
+  - namespace.yaml
+  - data-services.yaml
+  - applications.yaml
+  - monitoring.yaml
+
+configMapGenerator:
+  - name: prometheus-config
+    files:
+      - prometheus.yml=config/prometheus.yml
+  - name: grafana-provisioning
+    files:
+      - prometheus-datasource.yml=config/grafana/datasources/prometheus.yml
+      - dashboards-provider.yml=config/grafana/dashboards/dashboards.yml
+  - name: grafana-dashboards
+    files:
+      - api-performance-comparison.json=config/grafana/dashboards/api-performance-comparison.json
+      - foodgraphql.json=config/grafana/dashboards/foodgraphql.json
+      - cluster-monitoring.json=config/grafana/dashboards/cluster-monitoring.json
+
+generatorOptions:
+  disableNameSuffixHash: true

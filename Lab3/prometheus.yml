@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'FoodSelectionAPI'
+    static_configs:
+      - targets: ['foodselection-rest-api:8080']
+  - job_name: 'FoodGraphQL'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['graphql-service:8080']
